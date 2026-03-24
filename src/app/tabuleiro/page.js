@@ -1,4 +1,5 @@
 import Linha from "./components/Linha";
+import styles from "./page.module.css";
 
 export default function Tabuleiro() {
     const getPecaInicial = (linha, coluna) => {
@@ -16,11 +17,13 @@ export default function Tabuleiro() {
     };
 
     return (
-        <>
-        <h1>Tabuleiro</h1>
-        {Array.from({length: 8}).map((_, linha) => (
-            <Linha key={linha} linha={linha} getPecaInicial={getPecaInicial} />
-        ))}
-        </>
+        <div className={styles.container}>
+            <h1 className={styles.titulo}>Tabuleiro</h1>
+            <div className={styles.tabuleiro}>
+                {Array.from({length: 8}).map((_, linha) => (
+                    <Linha key={linha} linha={linha} getPecaInicial={getPecaInicial} />
+                ))}
+            </div>
+        </div>
     );
 }
